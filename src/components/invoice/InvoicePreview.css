@@ -1,0 +1,398 @@
+/* ==========================================================================
+   InvoicePreview.css — Theme-Independent A4 Pharmaceutical Wholesale Sale Bill
+   Must ALWAYS render black/dark-grey ink on pure white paper regardless of app theme.
+   ========================================================================== */
+
+.sale-bill-sheet {
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto;
+  background: #ffffff;
+  color: #111111;
+  padding: 8mm;
+  box-shadow: var(--shadow-md);
+  border-radius: 4px;
+  font-family: Arial, Helvetica, 'Inter', sans-serif;
+  font-size: 11.5px;
+  line-height: 1.38;
+  /* Prevent dark mode inheritance */
+  color-scheme: light;
+}
+
+.sale-bill-frame {
+  border: 1.3px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  position: relative;
+}
+
+/* Title Bar */
+.sb-title-bar {
+  text-align: center;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  border-bottom: 1.2px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+/* Seller & Buyer Split Header */
+.sb-parties-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-bottom: 1.2px solid #000000;
+}
+
+.sb-seller-box {
+  padding: 8px 10px;
+  border-right: 1px solid #000000;
+}
+
+.sb-buyer-box {
+  padding: 8px 10px;
+}
+
+.sb-firm-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000000;
+  margin-bottom: 3px;
+}
+
+.sb-seller-line {
+  font-size: 11px;
+  color: #1a1a1a;
+  margin-bottom: 1.5px;
+  white-space: pre-line;
+}
+
+.sb-dl-highlight {
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.sb-buyer-row {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 6px;
+  font-size: 11px;
+  margin-bottom: 2px;
+  align-items: start;
+}
+
+.sb-buyer-label {
+  font-weight: 600;
+  color: #222222;
+}
+
+.sb-buyer-val {
+  color: #000000;
+  word-break: break-word;
+}
+
+.sb-buyer-name-row {
+  margin-bottom: 4px;
+}
+
+.sb-buyer-name-row .sb-buyer-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sb-buyer-name-row .sb-buyer-val {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* Metadata Bar (GSTIN, Invoice No., Invoice Date) */
+.sb-meta-bar {
+  display: grid;
+  grid-template-columns: 1.1fr 0.95fr 0.95fr;
+  align-items: center;
+  padding: 4px 10px;
+  border-bottom: 1.2px solid #000000;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #fafafa;
+  color: #000000;
+}
+
+.sb-meta-center {
+  text-align: center;
+}
+
+.sb-meta-right {
+  text-align: right;
+}
+
+/* Items Table Area */
+.sb-table-container {
+  position: relative;
+  min-height: 215px;
+  border-bottom: 1.2px solid #000000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sb-watermark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.sb-watermark span {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(0, 0, 0, 0.06);
+  text-transform: uppercase;
+  transform: rotate(-22deg);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.sale-bill-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  position: relative;
+  z-index: 1;
+}
+
+.sale-bill-table th {
+  background: #5c5c5c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 5px;
+  border-right: 1px solid #3d3d3d;
+  border-bottom: 1.2px solid #000000;
+  text-align: right;
+}
+
+.sale-bill-table th:last-child {
+  border-right: none;
+}
+
+.sale-bill-table th.col-left {
+  text-align: left;
+}
+
+.sale-bill-table th.col-center {
+  text-align: center;
+}
+
+.sale-bill-table td {
+  padding: 4.5px 5px;
+  font-size: 11px;
+  color: #111111;
+  border-right: 1px solid #000000;
+  vertical-align: top;
+  word-wrap: break-word;
+}
+
+.sale-bill-table td:last-child {
+  border-right: none;
+}
+
+.sale-bill-table tbody tr.sb-item-row td {
+  border-bottom: 1px solid #e6e6e6;
+}
+
+.sale-bill-table tbody tr.sb-filler-row td {
+  height: 22px;
+  border-bottom: none;
+}
+
+.sb-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sb-center {
+  text-align: center;
+}
+
+.sb-left {
+  text-align: left;
+}
+
+.sb-product-name {
+  font-weight: 600;
+  color: #000000;
+}
+
+/* Sub Total Strip */
+.sb-subtotal-strip {
+  display: grid;
+  grid-template-columns: 1fr 225px;
+  border-bottom: 1.2px solid #000000;
+  background: #ebebeb;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.sb-subtotal-info {
+  padding: 4.5px 10px;
+  border-right: 1px solid #000000;
+  font-weight: 600;
+  font-size: 10.5px;
+  color: #222222;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sb-subtotal-val-box {
+  padding: 4.5px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Bottom Split: Terms + Signatory vs Calculation Summary */
+.sb-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 225px;
+  border-bottom: 1.2px solid #000000;
+}
+
+.sb-terms-sign-col {
+  padding: 8px 10px;
+  border-right: 1px solid #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 155px;
+}
+
+.sb-terms-heading {
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: underline;
+  margin-bottom: 4px;
+  color: #000000;
+}
+
+.sb-terms-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 10.2px;
+  line-height: 1.45;
+  color: #1a1a1a;
+}
+
+.sb-terms-list li {
+  margin-bottom: 1.5px;
+}
+
+.sb-signatory-box {
+  margin-top: 18px;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+.sb-for-firm {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.sb-auth-sign {
+  font-size: 11px;
+  font-weight: 700;
+  color: #000000;
+  border-top: 1px solid #555555;
+  padding-top: 3px;
+  min-width: 130px;
+  text-align: center;
+}
+
+/* Calculation Summary Column */
+.sb-calc-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.sb-calc-rows {
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sb-calc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #111111;
+}
+
+.sb-calc-row.is-bold {
+  font-weight: 700;
+}
+
+.sb-grand-total-bar {
+  background: #5c5c5c;
+  color: #ffffff;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+}
+
+.sb-payment-rows {
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  background: #f7f7f7;
+}
+
+/* Footer Row: Amount in Words + Payment Status */
+.sb-footer-row {
+  display: grid;
+  grid-template-columns: 1fr 225px;
+  align-items: center;
+  background: #ffffff;
+  color: #000000;
+}
+
+.sb-words-box {
+  padding: 6px 10px;
+  border-right: 1px solid #000000;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #000000;
+}
+
+.sb-status-box {
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+}
+

@@ -1,0 +1,83 @@
+/* ==========================================================================
+   A4 Portrait Print Stylesheet — Strictly Printer-Friendly Black & White
+   ========================================================================== */
+
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Hide all application chrome and non-invoice UI */
+  .app-sidebar,
+  .sidebar-backdrop,
+  .app-header,
+  .no-print,
+  .invoice-editor-pane,
+  .invoice-toolbar,
+  .modal-backdrop {
+    display: none !important;
+  }
+
+  .app-shell,
+  .app-main,
+  .app-content,
+  .invoice-workspace,
+  .invoice-preview-pane,
+  .invoice-preview-scroll {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+
+  /* Ensure the A4 sheet fills printable width cleanly */
+  .sale-bill-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .sale-bill-frame {
+    border: 1.2px solid #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .sale-bill-table thead {
+    display: table-header-group;
+  }
+
+  .sale-bill-table tr {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .sale-bill-bottom {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
+
